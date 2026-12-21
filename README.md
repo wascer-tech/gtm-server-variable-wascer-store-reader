@@ -24,11 +24,19 @@ for anyone to use.
 
 ## Fields
 
-| Field | Type | What it does |
-|---|---|---|
-| Document ID | Text | Id of the document to read. |
-| Field Name | Text | Key inside the document whose value the variable returns. |
-| Collection | Text (optional) | Collection the document belongs to. Falls back to the default collection. |
+| Field | What it does |
+|---|---|
+| Document ID | The same ID used to save the document. |
+| Field | Field to return. Use a dot to read inside an object, for example `customer.email`. |
+| Collection | Empty uses `default`. |
+
+Zero and false are returned as they were saved. An empty field returns `undefined`.
+
+## Tests
+
+```
+node test/run.js
+```
 
 ## Requirements
 
